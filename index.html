@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlock Gift</title>
+
+<!-- Load Poppins font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<script>
+/* ==============================
+   EDIT 4 BAHAGIAN DI BAWAH SAHAJA
+   ============================== */
+
+var TAJUK = "";  /* <--Paste Tajuk di antara symbol " */
+
+var DESCRIPTION = "";  /* <--Paste Description di antara symbol " */
+
+var LINK_AFFILIATE = "";   /* <--Paste Link URL di antara symbol " */
+
+var LINK_GIFT = "";  /* <--Paste Link URL di antara symbol " */
+
+/* ==============================
+   JANGAN UBAH CODE DI BAWAH
+   ============================== */
+</script>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#eef2f7,#ffffff);
+}
+
+.wrapper{
+    max-width:600px;
+    margin:80px auto;
+    background:#ffffff;
+    padding:40px 30px;
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.badge{
+    display:inline-block;
+    background:#e9f5ff;
+    color:#0077cc;
+    padding:6px 14px;
+    border-radius:50px;
+    font-size:13px;
+    margin-bottom:15px;
+}
+
+h1{
+    font-size:24px;
+    margin:10px 0 15px 0;
+    color:#222;
+}
+
+.desc{
+    font-size:15px;
+    color:#555;
+    margin-bottom:10px;
+    line-height:1.6;
+}
+
+.instruction{
+    font-size:14px;
+    color:#333;
+    font-weight:600;
+    margin-top:10px;
+}
+
+.arrow{
+    font-size:28px;
+    margin:10px 0;
+    animation: bounce 1.2s infinite;
+    color:#ff7a00;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(8px);}
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 26px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.unlock{
+    background:#ff7a00;
+    color:#fff;
+}
+
+.download{
+    background:#2ecc71;
+    color:#fff;
+}
+
+#gift{
+    display:none;
+    margin-top:35px;
+    padding-top:25px;
+    border-top:1px solid #eee;
+}
+
+.progress-container{
+    width:100%;
+    background:#eee;
+    border-radius:30px;
+    overflow:hidden;
+    height:12px;
+    margin-top:25px;
+    display:none;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#ff7a00,#ffb347);
+    transition:width 0.1s linear;
+}
+
+.loading-text{
+    font-size:14px;
+    color:#888;
+    margin-top:10px;
+    display:none;
+}
+
+.small{
+    font-size:12px;
+    color:#aaa;
+    margin-top:20px;
+}
+
+.arrow-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.arrow {
+    font-size: 28px;
+    animation: bounce 1.2s infinite;
+}
+
+.arrow:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.arrow:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(8px);
+        opacity: 0.6;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="badge">Percuma Akses</div>
+
+    <h1 id="tajuk" style="color:#ff0000; font-weight:bold;"></h1>
+
+    <div class="desc" id="description"></div>
+
+    <div class="instruction">
+        Klik butang di bawah untuk buka akses
+    </div>
+
+    <div class="arrow-wrapper">
+    <div class="arrow">↓</div>
+    <div class="arrow">↓</div>
+    <div class="arrow">↓</div>
+</div>
+
+    <button id="unlockBtn" class="btn unlock" onclick="unlock()">🔓 Buka Akses Sekarang</button>
+
+    <div class="progress-container" id="progressContainer">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="loading-text" id="loadingText">
+        Sedang membuka akses...
+    </div>
+
+    <div id="gift">
+        <h3>Akses Berjaya Dibuka</h3>
+        <p>Anda boleh muat turun fail di bawah.</p>
+        <a id="giftLink" target="_blank" class="btn download">
+            📥 Download Fail Sekarang
+        </a>
+    </div>
+
+    <div class="small">
+        Pastikan anda klik butang akses terlebih dahulu.
+    </div>
+
+</div>
+
+<script>
+document.getElementById("tajuk").innerText = TAJUK;
+document.getElementById("description").innerText = DESCRIPTION;
+document.getElementById("giftLink").href = LINK_GIFT;
+
+function unlock(){
+    window.open(LINK_AFFILIATE, "_blank");
+
+    document.getElementById("unlockBtn").disabled = true;
+
+    var progressContainer = document.getElementById("progressContainer");
+    var progressBar = document.getElementById("progressBar");
+    var loadingText = document.getElementById("loadingText");
+
+    progressContainer.style.display = "block";
+    loadingText.style.display = "block";
+
+    var width = 0;
+    var interval = setInterval(function(){
+        width += 2;
+        progressBar.style.width = width + "%";
+
+        if(width >= 100){
+            clearInterval(interval);
+            loadingText.style.display = "none";
+            document.getElementById("gift").style.display = "block";
+        }
+    },100);
+}
+</script>
+
+</body>
+</html>
